@@ -14,6 +14,7 @@ use App\Http\Controllers\API\CreditCard\CreditCardController;
 use App\Http\Controllers\API\Cron\CronController;
 use App\Http\Controllers\API\Expense\ExpenseController;
 use App\Http\Controllers\API\Test\TestController;
+use App\Http\Controllers\API\Notes\NotesController;
 
 // Route::get('/user', function (Request $request) {
 //     return $request->user();
@@ -70,6 +71,12 @@ Route::post('/expense/list',[ExpenseController::class,'expenseList'])->middlewar
 Route::get('/expense/overview',[ExpenseController::class,'overview'])->middleware([ApiAuth::class]);
 Route::post('/expense/summary',[ExpenseController::class,'periodSummary'])->middleware([ApiAuth::class]);
 
+
+#Notes
+Route::get('/notes/list',[NotesController::class,'list'])->middleware([ApiAuth::class]);
+Route::post('/notes/update',[NotesController::class,'update'])->middleware([ApiAuth::class]);
+Route::post('/notes/delete',[NotesController::class,'delete'])->middleware([ApiAuth::class]);
+Route::post('/notes/add',[NotesController::class,'addNew'])->middleware([ApiAuth::class]);
 
 #Users
 Route::get('/users/list',[UserController::class,'list'])->middleware([ApiAuth::class]);
