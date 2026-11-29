@@ -406,5 +406,39 @@ class SplitwiseController extends Controller
     }
 
 
+    public function recentExpense(Request $request){
+
+        $userInfo = app('userData');
+        $recentTransactionList = Splitwise::recentTransactionList();
+
+        $data = array();
+        foreach ($recentTransactionList as $recentTransactionList_row) {
+
+            $temp_array = array(
+                "id"=>$recentTransactionList_row->id,
+                "date"=>date('Y-m-d H:i:s',strtotime($recentTransactionList_row->date)),
+                "amount"=>$recentTransactionList_row->amount,
+                "remarks"=>(string)$recentTransactionList_row->remarks,
+                "payment_mode"=>$recentTransactionList_row->payment_mode
+            );
+
+            if($recentTransactionList_row->from_user_id==$userInfo["id"]){
+                //You paid, friend ows you
+                $temp_array["user_id"] = $recentTransactionList_row->to_user_id;
+                $temp_array["name"] = $recentTransactionList_row->to_user_name;
+                $temp_array["ows_status"] = "OWS_YOU";
+            }else{
+                //Friend paid, you owe
+                $temp_array["user_id"] = $recentTransactionList_row->from_user_id;
+                $temp_array["name"] = $recentTransactionList_row->from_user_name;
+                $temp_array["ows_status"] = "YOU_OWS";
+            }
+
+            $data[] = $temp_array;
+        }
+
+        return response(["status"=>200,"msg"=>"Success","data"=>$data],200);
+    }
+
 //end class
 }

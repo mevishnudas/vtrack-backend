@@ -48,6 +48,7 @@ Route::get('/splitwise/expense/summary',[SplitwiseController::class,'expenseSumm
 Route::post('/splitwise/expense/add',[SplitwiseController::class,'expenseAdd'])->middleware([ApiAuth::class]);
 Route::post('/splitwise/expense/settle-up',[SplitwiseController::class,'expenseSettleUp'])->middleware([ApiAuth::class]);
 Route::post('/splitwise/expense/list',[SplitwiseController::class,'expenseList'])->middleware([ApiAuth::class]);
+Route::get('/splitwise/expense/recent',[SplitwiseController::class,'recentExpense'])->middleware([ApiAuth::class]);
 //Route::post('/splitwise/expense/transaction/list',[SplitwiseController::class,'expenseTransactionList'])->middleware([ApiAuth::class]);
 Route::post('/splitwise/expense/friend/summary',[SplitwiseController::class,'expenseFriendSummary'])->middleware([ApiAuth::class]);
 Route::post('/splitwise/expense/friend/transaction/update',[SplitwiseController::class,'expenseFriendTransactionUpdate'])->middleware([ApiAuth::class]);

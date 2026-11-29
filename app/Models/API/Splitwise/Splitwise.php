@@ -156,6 +156,41 @@ class Splitwise extends Model
         return $response;
     }
 
+    public static function recentTransactionList($limit = 50){
+
+        $userInfo = app('userData');
+
+        $query = DB::table("splitwise_transactions")
+
+                    ->join('user as from_user', 'from_user.id', '=', 'splitwise_transactions.from_user')
+                    ->join('user as to_user', 'to_user.id', '=', 'splitwise_transactions.to_user')
+
+                    ->select(
+                        'to_user.id as to_user_id',
+                        'to_user.name as to_user_name',
+
+                        'from_user.id as from_user_id',
+                        'from_user.name as from_user_name',
+
+                        'splitwise_transactions.id',
+                        'splitwise_transactions.date',
+                        'splitwise_transactions.amount',
+                        'splitwise_transactions.remarks',
+                        'splitwise_transactions.payment_mode',
+                    )
+                    ->where('splitwise_transactions.status', 1)
+                    ->where(function ($q) use ($userInfo) {
+                        $q->where('splitwise_transactions.from_user', $userInfo['id'])
+                        ->orWhere('splitwise_transactions.to_user', $userInfo['id']);
+                    });
+
+        $response = $query
+                    ->orderBy('splitwise_transactions.date', 'desc')
+                    ->limit($limit)
+                    ->get();
+        return $response;
+    }
+
     public static function expenseFriendSummary($friend_id){
 
         $userInfo = app('userData');
