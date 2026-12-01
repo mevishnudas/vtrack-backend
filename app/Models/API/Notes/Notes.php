@@ -43,7 +43,9 @@ class Notes extends Model
                     )
                     ->where("notes.user_id",$userInfo["id"])
                     ->where("notes.status",1)
-                    ->orderBy("notes.id","DESC")
+                    // ->orderBy('notes.update_at', 'DESC')
+                    // ->orderBy("notes.id","DESC")
+                    ->orderByRaw('COALESCE(notes.update_at, notes.date) DESC')
                     ->get();
 
         return $response;
