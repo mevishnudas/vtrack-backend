@@ -26,7 +26,8 @@ class ApiAuth
             }else{
 
                 $userInfo = array("id"=>$userInfo->id,
-                                  "name"=>$userInfo->name);
+                                  "name"=>$userInfo->name,
+                                  "token"=>$token);
                 app()->instance('userData', $userInfo);
 
                 //if everything is ok

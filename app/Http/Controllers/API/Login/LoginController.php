@@ -48,4 +48,10 @@ class LoginController extends Controller
         $data = array();
         return response(["status"=>200,"msg"=>"Success"],200);
     }
+
+    public function logout(Request $request){
+        $userInfo = app('userData');
+        Login::tokenDelete($userInfo["token"]);
+        return response(["status"=>200,"msg"=>"Logged out successfully"],200);
+    }
 }

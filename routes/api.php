@@ -22,6 +22,7 @@ use App\Http\Controllers\API\Notes\NotesController;
 
 Route::post('/login',[LoginController::class,'login']);
 Route::get('/token/validate',[LoginController::class,'tokenValidate'])->middleware([ApiAuth::class]);
+Route::get('/logout',[LoginController::class,'logout'])->middleware([ApiAuth::class]);
 
 #Dashboard
 Route::get('/dashboard/summary',[DashboardController::class,'summary'])->middleware([ApiAuth::class]);

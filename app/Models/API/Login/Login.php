@@ -62,4 +62,11 @@ class Login extends Model
         return $response;
     }
 
+    public static function tokenDelete(string $token){
+        $response = DB::table("user_tokens")
+                    ->where("token",$token)
+                    ->delete();
+        return $response;
+    }
+
 }
