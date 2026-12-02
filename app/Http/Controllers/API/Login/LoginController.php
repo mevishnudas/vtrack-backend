@@ -27,8 +27,7 @@ class LoginController extends Controller
                 "password"=>$request->password
             );
             $userInfo = Login::loginCheck($sort_data);
-            // echo json_encode($userInfo);die();
-            // echo $userInfo->id;die();
+
             if(empty($userInfo)){
                 return response(["status"=>401,"msg"=>"Invalid Credentials !"],401);
             }else{
